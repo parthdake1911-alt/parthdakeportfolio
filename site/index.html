@@ -730,7 +730,7 @@
   .nav.scrolled { background: rgba(14,17,26,.78); box-shadow: inset 0 0 0 1px var(--glass-b), 0 calc(10*var(--u)) calc(30*var(--u)) rgba(0,0,0,.35); }
   .nav a.lnk { color: rgba(235,238,245,.7); }
   .nav a.lnk.under.active { color: var(--night); }
-  .pill.preview { background: rgba(255,255,255,.14); }
+  .pill.preview { background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
   .toast { color: var(--night); }
 
   /* hero: words on the left, the door on the right */
@@ -996,8 +996,11 @@
   body.nav-light .brand { background: rgba(255,255,255,.86); box-shadow: inset 0 0 0 1px rgba(23,18,15,.08), 0 10px 30px rgba(80,50,30,.1); }
   body.nav-light .nav, body.nav-light .nav.scrolled { background: rgba(255,255,255,.84) !important; box-shadow: inset 0 0 0 1px rgba(23,18,15,.08), 0 10px 30px rgba(80,50,30,.1) !important; }
   body.nav-light .nav a.lnk { color: rgba(23,18,15,.62) !important; }
-  body.nav-light .nav a.lnk.under.active, body.nav-light .nav a.lnk.active { color: #fff !important; }
+  /* light nav: dark ink text, a dark pill under the current page, a soft tint under the link you hover */
+  body.nav-light .nav a.lnk:hover, body.nav-light .nav a.lnk.active { color: #17120F !important; }
+  body.nav-light .nav a.lnk.under.active { color: #fff !important; }
   body.nav-light .pill { background: #17120F !important; }
+  body.nav-light .pill.preview { background: rgba(23,18,15,.1) !important; box-shadow: inset 0 0 0 1px rgba(23,18,15,.08) !important; }
   body.nav-light .navlayer::before { background: rgba(246,242,235,.8) !important; box-shadow: 0 1px 0 rgba(23,18,15,.06) !important; }
   .brand img { transition: opacity .4s, transform .6s var(--spring); }
   .nav, .nav a.lnk, .pill { transition: filter .4s, background .4s, color .4s, box-shadow .4s; }
