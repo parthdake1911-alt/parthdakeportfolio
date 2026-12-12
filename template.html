@@ -1258,9 +1258,12 @@
   .bt .dv { transition: transform .9s var(--out), translate .9s var(--out); }
   .bt:hover .d2 { translate: 0 -14px; } .bt:hover .d1, .bt:hover .d3 { translate: 0 -8px; }
   .bt.allin { grid-column: 5 / span 4; grid-row: 1; --bg: #ffa45d; --fg: #10262e; --mu: rgba(16,38,46,.74); }
-  .bt.allin .d1 { --w: 28cqh; left: 48%; margin-left: calc(var(--w) * -.5); bottom: -20%; transform: rotate(-8deg); }
-  .bt.allin .d2 { --w: 33cqh; left: 70%; margin-left: calc(var(--w) * -.5); bottom: -22%; transform: rotate(0deg); z-index: 2; }
-  .bt.allin .d3 { --w: 28cqh; left: 90%; margin-left: calc(var(--w) * -.5); bottom: -20%; transform: rotate(8deg); }
+  .bt.allin .d1 { --w: 30cqh; left: 47%; margin-left: calc(var(--w) * -.5); bottom: -20%; transform: rotate(-8deg); }
+  .bt.allin .d2 { --w: 38cqh; left: 70%; margin-left: calc(var(--w) * -.5); bottom: -22%; transform: rotate(0deg); z-index: 2; }
+  .bt.allin .d3 { --w: 30cqh; left: 91%; margin-left: calc(var(--w) * -.5); bottom: -20%; transform: rotate(8deg); }
+  /* All In screens are 480x817: show the whole frame, not a cover crop */
+  .bt.allin .dv.ph { aspect-ratio: auto; padding: 5px; }
+  .bt.allin .dv.ph img { height: auto; aspect-ratio: 480 / 817; object-fit: contain; }
   .bt.anchor .d1, .bt.amin .d1 { --w: 34cqw; left: 86%; }
   .bt.tata { grid-column: 9 / span 4; grid-row: 1; --bg: #0b4ea2; --fg: #ffffff; --mu: rgba(255,255,255,.72); background: radial-gradient(120% 80% at 100% 100%, #2fb2e8 0%, #0b4ea2 55%, #08377a 100%); }
   .bt.tata .d1 { --w: 33cqh; left: 70%; margin-left: calc(var(--w) * -.5); bottom: -22%; }
