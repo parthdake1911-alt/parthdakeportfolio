@@ -267,6 +267,10 @@
 
   /* ---------- Fixed nav layer (stays on screen through every section) ---------- */
   .navlayer { position: fixed; z-index: 100; top: 0; left: 50%; width: calc(1920 * var(--u)); height: 0; transform: translateX(-50%); }
+  /* logo and nav slide away while scrolling down and return on scroll up */
+  .navlayer { transition: opacity .35s ease; }
+  body.nav-hidden .navlayer { opacity: 0; pointer-events: none; }
+  body:not(.nav-hidden) .navlayer { opacity: 1; }
 
   /* ---------- About (same visual language as the hero) ---------- */
   .about { position: relative; height: 100vh; min-height: calc(1080 * var(--u)); overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; }
@@ -2324,6 +2328,16 @@
     document.body.classList.add('nav-light');   // the whole site is in daylight now
   };
   addEventListener('scroll', toneNav, { passive: true }); addEventListener('resize', toneNav); setInterval(toneNav, 400); toneNav();
+  // hide the logo and nav on scroll down; bring them back on scroll up (always visible near the top)
+  let lastNavY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, dy = y - lastNavY;
+    if (Math.abs(dy) < 4) return;
+    if (y < 80) document.body.classList.remove('nav-hidden');
+    else if (dy > 0) document.body.classList.add('nav-hidden');
+    else document.body.classList.remove('nav-hidden');
+    lastNavY = y;
+  }, { passive: true });
 })();
 </script>
 <script>
