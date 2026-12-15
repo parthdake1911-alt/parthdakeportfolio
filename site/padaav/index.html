@@ -284,7 +284,7 @@ figcaption,.cap{font-size:14px;color:var(--muted);margin-top:12px}
 .ba .flag.l{left:14px;background:#a3302a}.ba .flag.r{right:14px;background:#2f6b45}
 
 /* photos */
-.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;gap:10px;margin-top:36px}
+.mosaic{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;gap:10px;margin-top:36px}
 .mosaic figure{margin:0;border-radius:10px;overflow:hidden;position:relative}
 .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .mosaic figure:hover img{transform:scale(1.06)}
@@ -450,9 +450,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <p class="rv muted">The brief I set: make each house unmistakably of its place, make all three unmistakably Padaav, and run it all on one system that a small team can maintain.</p>
   </div>
   <div class="places">
-    <figure class="place rv zoom" style="margin:0" data-zoom="proto/dhundh-landscape.webp" data-g="places" data-cap="Dhundh, Jibhi, Himachal Pradesh"><img src="proto/dhundh-landscape.webp" alt="Pine forest and terraced fields in the Tirthan valley" loading="lazy"><div><b>Dhundh</b><span>Mountains · 9 rooms · “A place to go quiet.”</span></div></figure>
+    <figure class="place rv zoom" style="margin:0" data-zoom="proto/dhundh-house.webp" data-g="places" data-cap="Dhundh, Jibhi, Himachal Pradesh"><img src="proto/dhundh-house.webp" alt="Kath-kuni wooden house with carved balconies among deodar trees" loading="lazy"><div><b>Dhundh</b><span>Mountains · 9 rooms · “A place to go quiet.”</span></div></figure>
     <figure class="place rv zoom" style="margin:0" data-zoom="proto/jharokha-house.webp" data-g="places" data-cap="Jharokha, Jaipur, Rajasthan"><img src="proto/jharokha-house.webp" alt="Carved sandstone facade of an old haveli" loading="lazy"><div><b>Jharokha</b><span>Haveli · 12 rooms · “Every wall has a story.”</span></div></figure>
-    <figure class="place rv zoom" style="margin:0" data-zoom="proto/lehar-landscape.webp" data-g="places" data-cap="Lehar, Devbag, Konkan coast"><img src="proto/lehar-landscape.webp" alt="Palm-lined beach on the Konkan coast" loading="lazy"><div><b>Lehar</b><span>Coast · 8 cottages · “Slow days, long tables.”</span></div></figure>
+    <figure class="place rv zoom" style="margin:0" data-zoom="proto/lehar-house.webp" data-g="places" data-cap="Lehar, Devbag, Konkan coast"><img src="proto/lehar-house.webp" alt="Whitewashed cottage with a red Mangalore-tile roof" loading="lazy"><div><b>Lehar</b><span>Coast · 8 cottages · “Slow days, long tables.”</span></div></figure>
   </div>
 </section>
 
@@ -854,7 +854,7 @@ setK(0);
 if (!reduce) kTimer = setInterval(() => setK((kIdx + 1) % K.length), 4200);
 
 /* photo mosaic */
-const P = [['dhundh-room-1', 'a', 'Dhundh · Deodar Room'], ['jharokha-experience', 'b', 'Jharokha · block-printing'], ['lehar-food', '', 'Lehar · Malvani lunch'], ['jharokha-room-1', '', 'Jharokha · Chandni Suite'], ['lehar-room-1', 'c', 'Lehar · Creek Cottage'], ['dhundh-food', '', 'Dhundh · siddu'], ['jharokha-food', '', 'Jharokha · thali'], ['dhundh-experience', 'b', 'Dhundh · forest walks'], ['lehar-experience', '', 'Lehar · sunset kayak'], ['dhundh-room-2', '', 'Dhundh · Attic Loft']];
+const P = [['dhundh-house', 'a', 'Dhundh · the house'], ['jharokha-house', 'b', 'Jharokha · the haveli'], ['lehar-house', 'b', 'Lehar · the cottages'], ['dhundh-room-1', 'a', 'Dhundh · Deodar Room'], ['jharokha-experience', 'b', 'Jharokha · block-printing'], ['lehar-food', '', 'Lehar · Malvani lunch'], ['jharokha-room-1', '', 'Jharokha · Chandni Suite'], ['lehar-room-1', 'c', 'Lehar · Creek Cottage'], ['dhundh-food', '', 'Dhundh · siddu'], ['jharokha-food', '', 'Jharokha · thali'], ['dhundh-experience', 'b', 'Dhundh · forest walks'], ['lehar-experience', '', 'Lehar · sunset kayak'], ['dhundh-room-2', '', 'Dhundh · Attic Loft']];
 $('#mosaic').innerHTML = P.map(([n, c, t]) => `<figure class="${c} zoom rv" data-zoom="proto/${n}.webp" data-g="ph" data-cap="${t}"><img src="proto/${n}.webp" alt="${t}" loading="lazy"><span>${t}</span></figure>`).join('');
 
 /* lazy prototype iframe */
