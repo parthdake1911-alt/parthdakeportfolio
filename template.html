@@ -1269,6 +1269,12 @@
   .dv.br.d1 { transform: translate(-50%, -50%) translate(-9%, -9%) scale(.9); opacity: .9; }
   .dv.br.d2 { transform: translate(-50%, -50%) translate(7%, 9%); z-index: 2; }
   .pj:hover .dv.br.d1 { transform: translate(-50%, -50%) translate(-13%, -13%) scale(.9); }
+  /* All In screens are 480x817: give its phones that shape so nothing is cropped */
+  .pj.allin .dv.ph { aspect-ratio: 480 / 817; width: min(26cqw, 54cqh); }
+  @media (max-width: 900px) { .pj.allin .dv.ph { width: min(30cqw, 54cqh); } }
+  /* All In screens are 480x817: give its phones that shape so nothing is cropped */
+  .pj.allin .dv.ph { aspect-ratio: 480 / 830; width: min(30cqw, 52cqh); }
+  .pj.allin .dv.ph img { object-fit: contain; object-position: center; }
   /* brand colours */
   .pj.padaav { --bg: #ebe0cf; --fg: #1e1a16; --mu: rgba(30,26,22,.6); }
   .pj.allin { --bg: #ffa45d; --fg: #10262e; --mu: rgba(16,38,46,.7); }
@@ -1926,7 +1932,7 @@
       art: ph('padaav/img/s/home-dhundh.webp', 'd1') + ph('padaav/img/s/home-jharokha.webp', 'd2') + ph('padaav/img/s/home-lehar.webp', 'd3') },
     { id: 'allin', name: 'All In', eb: 'Self-initiated', pl: 'Mobile app', page: 'allinCase', href: 'allin-case-study.html',
       line: 'Friends pay their share to say yes, and the trip locks.',
-      art: ph('allin/img/v4_live.webp', 'd1') + ph('allin/img/v3_locked.webp', 'd2') + ph('allin/img/v3_count.webp', 'd3') },
+      art: ph('allin/img/v4_w1.webp', 'd1') + ph('allin/img/v4_live.webp', 'd2') + ph('allin/img/v4_wrap.webp', 'd3') },
     { id: 'tata', name: 'Tata Power', eb: 'Client project', pl: 'Mobile app', page: 'tataCase', href: 'tata-case-study.html',
       line: 'Customer Smile: colleagues recognise great service.',
       art: ph('tatapower/img/t_champions.webp', 'd1') + ph('tatapower/img/t_home.webp', 'd2') + ph('tatapower/img/t_spin_result.webp', 'd3') },
