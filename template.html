@@ -1211,6 +1211,8 @@
 
   html body footer.contact { -webkit-mask-image: linear-gradient(transparent 0, #000 140px); mask-image: linear-gradient(transparent 0, #000 140px); }   /* footer fades in from the paper above */
 
+  /* the old swipe deck is replaced by the project accordion below, on every screen size */
+  #cards, #deckPin, #workHead { display: none !important; }
   /* ================= Selected work: interactive project accordion ================= */
   .bento-sec { position: relative; background: #f6f2ec; color: #0b0a09; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: clamp(28px, 4.5vh, 64px) 0; }
   .bento-in { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); }
