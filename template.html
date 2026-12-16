@@ -17,7 +17,7 @@
   body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); overflow-x: hidden; }
   a { color: inherit; text-decoration: none; }
 
-  .scroller { position: relative; height: 520vh; }   /* about half a screen of scrolling per project */
+  .scroller { position: relative; height: 100vh; }   /* the hero is one screen: it scrolls away and the work section follows straight after */
   .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .stage { position: relative; width: calc(1920 * var(--u)); height: calc(1080 * var(--u)); flex: none; }
   .abs { position: absolute; }
@@ -527,6 +527,13 @@
   .ct-giant { left: 0; width: calc(1920*var(--u)); top: calc(210*var(--u)); }
   .ct-badge { left: calc(1600*var(--u)); top: calc(560*var(--u)); }
   .ct-btns { position: relative; }
+
+  /* Desktop: About hugs their content instead of filling a whole screen each (no empty bands between sections) */
+  .about { height: auto; min-height: 0; }
+  #aboutStage { height: calc(640*var(--u)); }
+  .about .ab-k { top: calc(90*var(--u)); }
+  .ab-r1 { top: calc(180*var(--u)); } .ab-r2 { top: calc(360*var(--u)); } .ab-r3 { top: calc(470*var(--u)); } .ab-r4 { top: calc(640*var(--u)); }
+  .ab-giant { top: calc(-45*var(--u)); }
 
   /* ================= Phones and portrait tablets ================= */
   @media (max-width: 900px), (orientation: portrait) and (max-width: 1180px) {
@@ -2514,7 +2521,7 @@
       if (scrollY > s.offsetHeight) { bg.style.visibility = 'hidden'; document.body.classList.remove('tone-work'); return; } bg.style.visibility = '';
       const vh = scrollY / innerHeight;
       zoom = 1 + ease(clamp(vh / .42)) * .8;          // walking toward the door as the hero leaves — the world beyond comes closer
-      back = clamp((vh - .21) / .25);                  // then the scene softens behind the project cards
+      back = 0;                                        // no fade to a blank backdrop: the picture simply scrolls away
     }
     if (reduce) zoom = 1 + (zoom - 1) * .3;
     // behind the cards the scene is a still, soft backdrop: settle, draw once, then rest
