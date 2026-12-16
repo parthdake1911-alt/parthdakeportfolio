@@ -444,6 +444,25 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 .lb{position:fixed;inset:0;z-index:80;background:rgba(16,38,46,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .lb[hidden]{display:none}
 .lb img{max-height:80vh;width:auto;border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.4);animation:vin .35s cubic-bezier(.3,1.3,.5,1)}
+
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0;background:#fff;border-radius:22px;box-shadow:var(--soft);overflow:hidden;margin-bottom:18px}
+.glance div{padding:16px 18px;border-right:1px solid #EEE7DE}
+.glance div:last-child{border-right:0}
+.glance b{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.glance span{font-weight:700;font-size:15.5px;line-height:1.35}
+.conf{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.conf.lo{background:#FDE2D6;color:#A8461F}.conf.mid{background:#FFF0C7;color:#7A5A00}.conf.hi{background:var(--mint);color:var(--pine)}
+.dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;background:#fff;border-radius:24px;padding:24px;box-shadow:var(--soft),var(--gloss);margin-top:16px}
+.dec h3{margin:6px 0 8px}
+.dec .opts{display:grid;gap:8px}
+.dec .opt{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:#FBF8F4;font-size:15px}
+.dec .opt i{font-style:normal;flex:none;font-weight:800;width:22px;text-align:center}
+.dec .opt.no{color:var(--muted)}.dec .opt.no i{color:var(--sun)}
+.dec .opt.yes{background:var(--mint)}.dec .opt.yes i{color:var(--pine)}
+.dec .why{font-size:15.5px;margin:12px 0 0}
+.dec .cost{font-size:14.5px;margin:8px 0 0;color:var(--muted)}
+.dec .cost b{color:#A8461F}
+@media (max-width:760px){.dec{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -465,7 +484,7 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
       <div class="dr in" style="display:flex;align-items:center;gap:12px"><span class="br-icon shine" style="width:56px;height:56px;border-radius:16px;background:#10262E"><svg class="br-ticket" width="44" viewBox="-6 -6 212 122" role="img" aria-label="All In"><defs><clipPath id="bt1"><path d="M20 4H118a14 14 0 0 0 28 0H180a16 16 0 0 1 16 16V90a16 16 0 0 1-16 16H146a14 14 0 0 0-28 0H20A16 16 0 0 1 4 90V20A16 16 0 0 1 20 4Z"/></clipPath></defs><g transform="rotate(-10 100 55)"><path d="M20 4H118a14 14 0 0 0 28 0H180a16 16 0 0 1 16 16V90a16 16 0 0 1-16 16H146a14 14 0 0 0-28 0H20A16 16 0 0 1 4 90V20A16 16 0 0 1 20 4Z" fill="#FFA45D"/><g clip-path="url(#bt1)"><rect width="200" height="40" fill="#fff" opacity=".22"/><rect y="98" width="200" height="12" fill="#10262E" opacity=".10"/></g><line x1="132" y1="24" x2="132" y2="86" stroke="#10262E" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10" opacity=".85"/><text x="68" y="71" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="46" letter-spacing="-2" fill="#10262E">all</text><text x="166" y="71" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="46" letter-spacing="-2" fill="#10262E">in</text></g></svg></span><span class="br-word" style="font-size:34px;color:#10262E">all <span class="br-i">ı<i style="background:#fff"></i></span>n</span></div>
       <h1 class="kh in" data-k>Stop chasing.<br>Lock the trip.</h1>
       <p class="lead rv in" style="--d:6">A group-trip app for Indian friend groups. Friends say “I’m in” by <b>paying their share</b>, and the trip locks when enough people are in. If not, everyone gets their money back. This is how I got from reading angry reviews to a product with one clear job, and a brand to match.</p>
-      <div class="metas rv in" style="--d:8"><span class="pill">🎯 Solo UX/UI designer</span><span class="pill">🧭 Research → brand → UI</span><span class="pill">📱 Mobile app + Figma</span><span class="pill">🗓️ 3 days, 5 versions</span></div>
+      <div class="metas rv in" style="--d:8"><span class="pill">🎯 Solo UX/UI designer</span><span class="pill">🧭 Research → brand → UI</span><span class="pill">📱 Mobile app + Figma</span><span class="pill">🧪 Concept · working prototype · not yet user-tested</span></div>
       <div class="metas rv in" style="--d:10"><a class="btn" href="https://allin-app-sandy.vercel.app/" target="_blank" rel="noopener">Try the live app →</a></div>
     </div>
     <div class="stage" aria-hidden="true">
@@ -480,14 +499,20 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 <div class="marq" aria-hidden="true"><div><span>Stop chasing</span><b>✦</b><span>Lock the trip</span><b>✦</b><span>Pay your share to say yes</span><b>✦</b><span>Not enough? Everyone gets it back</span><b>✦</b><span>0 reminders from Neha</span><b>✦</b><span>That’s a wrap</span><b>✦</b><span>Stop chasing</span><b>✦</b><span>Lock the trip</span><b>✦</b><span>Pay your share to say yes</span><b>✦</b><span>Not enough? Everyone gets it back</span><b>✦</b><span>0 reminders from Neha</span><b>✦</b><span>That’s a wrap</span><b>✦</b></div></div>
 
 <!-- ============ TL;DR ============ -->
-<section class="band tight" id="tldr" data-chap="The short version">
+<section class="band tight" id="tldr" data-chap="At a glance">
   <div class="wrap">
-    <div class="over rv">The short version</div>
+    <div class="over rv">At a glance</div>
+    <div class="glance rv">
+      <div><b>Role</b><span>Solo product designer: research, strategy, UX, UI, brand</span></div>
+      <div><b>Type</b><span>Self-initiated concept, mobile-first, India</span></div>
+      <div><b>Shipped</b><span>Working web prototype, Figma file, decision log</span></div>
+      <div><b>Validated</b><span>Expert UX audit only. No user testing yet</span></div>
+    </div>
     <div class="tldr">
-      <div class="card rv" style="--d:1"><b>Problem</b><p>76% of proposed group trips never happen. Plans die in the chat because a “yes” costs nothing, and one friend ends up chasing everyone.</p></div>
-      <div class="card rv" style="--d:2"><b>Insight</b><p>A trip isn’t real until people put money in. The missing step isn’t planning, it’s <span class="hl">commitment</span>.</p></div>
-      <div class="card rv" style="--d:3"><b>Solution</b><p>Pay your share to say yes. Enough in by the date? The trip locks and the money goes to the organisers. If not, everyone is refunded.</p></div>
-      <div class="card rv" style="--d:4"><b>Outcome</b><p>A working app, a brand system, a Figma file and a decision log. I cut 58 screens down to one clear flow along the way.</p></div>
+      <div class="card rv" style="--d:1"><b>The tension</b><p>The organiser needs money in before she can book. Her friends want to keep the option open until the last minute. Today she carries that gap alone, with her own card and a lot of chasing.</p></div>
+      <div class="card rv" style="--d:2"><b>The bet</b><p>Make the <span class="hl">commitment</span> the product. Paying your share is how you say yes, and the trip only becomes real when enough people have paid.</p></div>
+      <div class="card rv" style="--d:3"><b>The risk</b><p>Asking for money up front could stop people from saying yes at all. Most of the design exists to make that first payment feel safe: a deadline, a lock line everyone can see, and automatic refunds.</p></div>
+      <div class="card rv" style="--d:4"><b>Where it stands</b><p>One clear flow, cut down from 58 screens, with a screen for every failure path. The next step is a small real-money test with friend groups (section 15).</p></div>
     </div>
     <div class="spl"></div>
     <nav class="itin rv" aria-label="Chapters">
@@ -496,14 +521,16 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
       <a href="#define"><b>Stop 03</b><span>Define</span></a>
       <a href="#v1"><b>Stop 04</b><span>Version 1</span></a>
       <a href="#pivot"><b>Stop 05</b><span>The honest pivot</span></a>
-      <a href="#solution"><b>Stop 06</b><span>The solution</span></a>
-      <a href="#brand"><b>Stop 07</b><span>Brand strategy</span></a>
-      <a href="#elements"><b>Stop 08</b><span>Brand elements</span></a>
-      <a href="#ui"><b>Stop 09</b><span>UI problems</span></a>
-      <a href="#versions"><b>Stop 10</b><span>Every version</span></a>
-      <a href="#reality"><b>Stop 11</b><span>Reality check</span></a>
-      <a href="#log"><b>Stop 12</b><span>Decision log</span></a>
-      <a href="#next"><b>Stop 13</b><span>Testing & learnings</span></a>
+      <a href="#bet"><b>Stop 06</b><span>The bet & its risks</span></a>
+      <a href="#solution"><b>Stop 07</b><span>The solution</span></a>
+      <a href="#decisions"><b>Stop 08</b><span>Key decisions</span></a>
+      <a href="#brand"><b>Stop 09</b><span>Brand strategy</span></a>
+      <a href="#elements"><b>Stop 10</b><span>Brand elements</span></a>
+      <a href="#ui"><b>Stop 11</b><span>Craft details</span></a>
+      <a href="#versions"><b>Stop 12</b><span>Every version</span></a>
+      <a href="#reality"><b>Stop 13</b><span>Reality check</span></a>
+      <a href="#log"><b>Stop 14</b><span>Decision log</span></a>
+      <a href="#next"><b>Stop 15</b><span>Measuring & next</span></a>
     </nav>
   </div>
 </section>
@@ -714,11 +741,39 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<!-- ============ 06 SOLUTION ============ -->
-<section class="band" id="solution" data-chap="06 · The solution">
+
+<!-- ============ 06 THE BET ============ -->
+<section class="band bg-white" id="bet" data-chap="06 · The bet">
   <div class="wrap">
     <div class="read">
-      <div class="over rv"><i>06</i> The solution</div>
+      <div class="over rv"><i>06</i> The bet, and what could kill it</div>
+      <h2 class="kh" data-k>Before designing the solution, I wrote down what had to be true.</h2>
+      <p class="lead rv">“Pay to say yes” only works if a few things hold. I listed them, rated how much evidence I actually had for each, and wrote down the cheapest way to find out. The weakest ones shaped the design.</p>
+    </div>
+    <div class="rv" style="overflow-x:auto">
+    <table class="t">
+      <tr><th>What has to be true</th><th>Evidence today</th><th>Confidence</th><th>Cheapest way to find out</th></tr>
+      <tr><td><b>Group trips really die at the “who’s in” stage</b></td><td>One sponsored US survey, my own friend groups, and the fact that fixed-departure trip companies exist in India because friends’ plans fail</td><td><span class="conf mid">Medium</span></td><td>Five interviews with organisers: walk through the last trip that didn’t happen</td></tr>
+      <tr><td><b>Friends will pay a full share up front</b></td><td>None yet. This is the riskiest one</td><td><span class="conf lo">Low</span></td><td>A concierge test: run real trips with a UPI collection link and a refund promise, before any payment code</td></tr>
+      <tr><td><b>Organisers will trust an app with the group’s money</b></td><td>UPI collect links are already normal. Holding money with a licensed partner is a known pattern</td><td><span class="conf mid">Medium</span></td><td>Ask in the interviews: who would you rather hold it, you or a licensed partner?</td></tr>
+      <tr><td><b>Friends will act from a WhatsApp link without installing anything</b></td><td>The way UPI payment links and event invites already work</td><td><span class="conf hi">High</span></td><td>Link-open to paid rate in the concierge test</td></tr>
+      <tr><td><b>Venues will pay for group perks</b></td><td>Desk research only, plus the 2022 pushback on venue-funded discounts</td><td><span class="conf lo">Low</span></td><td>Talk to ten Goa venues before building perks. Kept out of the core flow until then</td></tr>
+    </table>
+    </div>
+    <div class="sp"></div>
+    <div class="grid g3">
+      <div class="card rv" style="--d:1"><h3>The riskiest assumption drove the design</h3><p style="margin:0;color:var(--muted);font-size:15.5px">If paying up front feels unsafe, nobody pays. So the refund rule, the deadline and the visible lock line are not extras. They are the product.</p></div>
+      <div class="card rv" style="--d:2"><h3>Weak evidence means smaller scope</h3><p style="margin:0;color:var(--muted);font-size:15.5px">Perks have the least evidence, so they sit after the lock and the core loop never depends on them.</p></div>
+      <div class="card rv" style="--d:3"><h3>Being honest about the numbers</h3><p style="margin:0;color:var(--muted);font-size:15.5px">The 76% figure comes from a US survey. I use it to frame the problem, not to prove it, and the India interviews come first in the plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 SOLUTION ============ -->
+<section class="band" id="solution" data-chap="07 · The solution">
+  <div class="wrap">
+    <div class="read">
+      <div class="over rv"><i>07</i> The solution</div>
       <h2 class="kh" data-k>Your money is your “yes”.</h2>
       <p class="lead rv">Paying a share is the clearest commitment there is, and it solves the organiser’s real pain: she no longer fronts money or chases replies.</p>
     </div>
@@ -765,11 +820,43 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<!-- ============ 07 BRAND ============ -->
-<section class="band bg-tang curve" id="brand" data-chap="07 · Brand strategy">
+
+<!-- ============ 08 KEY DECISIONS ============ -->
+<section class="band bg-white" id="decisions" data-chap="08 · Key decisions">
   <div class="wrap">
     <div class="read">
-      <div class="over rv" style="color:var(--ink)"><i>07</i> Brand strategy</div>
+      <div class="over rv"><i>08</i> Key decisions</div>
+      <h2 class="kh" data-k>Five calls that shaped the product, and what I gave up for each.</h2>
+      <p class="lead rv">Every option here was reasonable. These are the ones I’d defend in a review, with the options I turned down and what each choice costs.</p>
+    </div>
+    <div class="dec rv">
+      <div><div class="over" style="margin:0">Decision 1</div><h3>How do friends say yes?</h3><p class="why">The organiser’s real pain is fronting money and chasing it. Only the full share removes both in one step.</p><p class="cost"><b>What it costs:</b> a harder first step for friends. That is why the refund rule sits right next to the pay button, not in the small print.</p></div>
+      <div class="opts"><div class="opt no"><i>✕</i><span>A poll in the chat: free, so it means nothing</span></div><div class="opt no"><i>✕</i><span>A ₹500 token (version 1): too small to commit to, and the organiser still fronts the rest</span></div><div class="opt yes"><i>✓</i><span>Pay your full share: the yes and the money arrive together</span></div></div>
+    </div>
+    <div class="dec rv">
+      <div><div class="over" style="margin:0">Decision 2</div><h3>Who holds the money before the trip locks?</h3><p class="why">Friends trust a rule more than a person. Neither the organiser nor All In ever holds the money, which makes the refund promise believable.</p><p class="cost"><b>What it costs:</b> a payment fee on every share and an 18+ limit, and an extra partner to depend on.</p></div>
+      <div class="opts"><div class="opt no"><i>✕</i><span>The organiser’s own UPI: no setup, but friends have to trust one person, and she becomes the bank</span></div><div class="opt no"><i>✕</i><span>An in-app wallet: needs its own licence and makes refunds slow</span></div><div class="opt yes"><i>✓</i><span>A licensed payment partner holds it, and it’s released only at the lock</span></div></div>
+    </div>
+    <div class="dec rv">
+      <div><div class="over" style="margin:0">Decision 3</div><h3>When does a trip become real?</h3><p class="why">A lock line and a deadline turn a vague “soon” into a countdown everyone can see. The seats do the nudging, not Neha.</p><p class="cost"><b>What it costs:</b> the organiser has to set a share that works at the lock number, so the create screen spells that out in plain words.</p></div>
+      <div class="opts"><div class="opt no"><i>✕</i><span>When everyone pays: one dropout kills a trip for eight people</span></div><div class="opt no"><i>✕</i><span>When the organiser decides: back to one person carrying everything</span></div><div class="opt yes"><i>✓</i><span>When a number the organiser sets have paid, by a date</span></div></div>
+    </div>
+    <div class="dec rv">
+      <div><div class="over" style="margin:0">Decision 4</div><h3>Do friends need the app?</h3><p class="why">The person we most need to convert is the one with the least motivation. Every extra step would lose him.</p><p class="cost"><b>What it costs:</b> fewer push notifications for friends, so the organiser’s share card has to carry the reminder.</p></div>
+      <div class="opts"><div class="opt no"><i>✕</i><span>Install to join: reliable notifications, but Karan won’t do it</span></div><div class="opt yes"><i>✓</i><span>Join and pay from one WhatsApp link, no install</span></div></div>
+    </div>
+    <div class="dec rv">
+      <div><div class="over" style="margin:0">Decision 5</div><h3>How much of the trip does the app cover?</h3><p class="why">Version 1 needed a paragraph to explain. One job made every screen easier to judge: does this help the group commit, pay fairly or remember?</p><p class="cost"><b>What it costs:</b> less ‘wow’ in a demo, and booking still happens in other apps. That’s a deliberate gap, not something I forgot.</p></div>
+      <div class="opts"><div class="opt no"><i>✕</i><span>The whole trip, as in version 1: votes, booking, maps, expenses, a recap</span></div><div class="opt yes"><i>✓</i><span>Commitment first. The rest only if it supports the trip after the lock</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 BRAND ============ -->
+<section class="band bg-tang curve" id="brand" data-chap="09 · Brand strategy">
+  <div class="wrap">
+    <div class="read">
+      <div class="over rv" style="color:var(--ink)"><i>09</i> Brand strategy</div>
       <h2 class="kh" data-k>Paying your share is your ticket in.</h2>
       <p class="lead rv" style="color:rgba(16,38,46,.82)">I put on the brand strategist hat before drawing anything. Who is this for, what should it feel like, and what one object already means “I’m going”?</p>
     </div>
@@ -819,10 +906,10 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 </section>
 
 <!-- ============ 08 BRAND ELEMENTS ============ -->
-<section class="band bg-ink curve" id="elements" data-chap="08 · Brand elements">
+<section class="band bg-ink curve" id="elements" data-chap="10 · Brand elements">
   <div class="wrap">
     <div class="read">
-      <div class="over rv"><i>08</i> Brand elements</div>
+      <div class="over rv"><i>10</i> Brand elements</div>
       <h2 class="kh" data-k>A sticker box for every big moment.</h2>
       <p class="lead rv">A logo isn’t a brand. The brand is the stuff that shows up when something happens: a stamp when the trip locks, a ribbon when you settle up, a number that rolls instead of just changing. I designed these as a kit, each with one job and one way of moving. <b style="color:#fff">Tap any tile to replay it.</b></p>
     </div>
@@ -902,12 +989,12 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 </section>
 
 <!-- ============ 09 UI PROBLEMS ============ -->
-<section class="band" id="ui" data-chap="09 · UI problems">
+<section class="band" id="ui" data-chap="11 · Craft details">
   <div class="wrap">
     <div class="read">
-      <div class="over rv"><i>09</i> UI problems I had to solve</div>
+      <div class="over rv"><i>11</i> Craft details</div>
       <h2 class="kh" data-k>The small things people actually notice.</h2>
-      <p class="lead rv">Each of these came from testing the live app on a real phone or from feedback. Here is what broke and how I fixed it.</p>
+      <p class="lead rv">Each of these came from using the live app on a real phone or from review feedback. Small, but they decide whether people trust a screen with their money.</p>
     </div>
     <div class="grid" style="gap:18px">
       <div class="prob rv">
@@ -930,21 +1017,21 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
         <div class="imgs"><figure class="after"><span>AFTER</span><img src="img/v2_create.webp" alt="Create screen with members stepper" width="480" height="817" loading="lazy"></figure></div>
         <div><div class="tags"><b>Copy</b><b>Clarity</b></div><h3>“6” of what?</h3><p>The stepper said “Trip is on when · 6”, and nobody knew what 6 meant. It now reads <strong>“Trip locks when this many members have paid”</strong>, with “members” under the number and a live line: “Locks when 7 of 8 members have paid. Not by the last date? Everyone gets it back.”</p></div>
       </div>
-      <div class="grid g3">
+      <div class="grid g2">
         <div class="card rv" style="--d:1"><div class="tags" style="display:flex;gap:6px;margin-bottom:8px"><b style="font-size:12px;background:var(--mint);color:var(--pine);padding:3px 10px;border-radius:999px">Icon</b></div><h3>An unreadable scooter</h3><p style="margin:0;color:var(--muted);font-size:15.5px">The travel icon read as a blob. I redrew it side-on, then removed its circle outline so it read at 20 px.</p></div>
-        <div class="card rv" style="--d:2"><div class="tags" style="display:flex;gap:6px;margin-bottom:8px"><b style="font-size:12px;background:var(--mint);color:var(--pine);padding:3px 10px;border-radius:999px">Layout</b></div><h3>A logo on the headline</h3><p style="margin:0;color:var(--muted);font-size:15.5px">The new icon’s shine effect shared a class name with an old animation and jumped onto the headline. Renamed, and the icon moved next to the wordmark.</p></div>
-        <div class="card rv" style="--d:3"><div class="tags" style="display:flex;gap:6px;margin-bottom:8px"><b style="font-size:12px;background:var(--mint);color:var(--pine);padding:3px 10px;border-radius:999px">Spacing</b></div><h3>A canyon above the button</h3><p style="margin:0;color:var(--muted);font-size:15.5px">On tall phones the spare space piled up above “Start a trip”. Now the banner absorbs it, and the button always sits 30 px under the text.</p></div>
+        
+        <div class="card rv" style="--d:2"><div class="tags" style="display:flex;gap:6px;margin-bottom:8px"><b style="font-size:12px;background:var(--mint);color:var(--pine);padding:3px 10px;border-radius:999px">Spacing</b></div><h3>A canyon above the button</h3><p style="margin:0;color:var(--muted);font-size:15.5px">On tall phones the spare space piled up above “Start a trip”. Now the banner absorbs it, and the button always sits 30 px under the text.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ 10 VERSIONS ============ -->
-<section class="band bg-nile curve" id="versions" data-chap="10 · Every version">
+<section class="band bg-nile curve" id="versions" data-chap="12 · Every version">
   <div class="wrap">
     <div class="read">
-      <div class="over rv"><i>10</i> Every version</div>
-      <h2 class="kh" data-k>Five versions in three days.</h2>
+      <div class="over rv"><i>12</i> Every version</div>
+      <h2 class="kh" data-k>Five versions, each for a reason.</h2>
       <p class="lead rv">Tap through how the product, and the way it looks, got to the final version, and why each step happened.</p>
     </div>
     <div class="vtabs rv" role="tablist" id="vtabs"></div>
@@ -954,10 +1041,10 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 </section>
 
 <!-- ============ 11 REALITY ============ -->
-<section class="band bg-white" id="reality" data-chap="11 · Reality check">
+<section class="band bg-white" id="reality" data-chap="13 · Reality check">
   <div class="wrap">
     <div class="read">
-      <div class="over rv"><i>11</i> Reality check</div>
+      <div class="over rv"><i>13</i> Reality check</div>
       <h2 class="kh" data-k>Could this actually ship?</h2>
       <p class="lead rv">Every feature passed a feasibility check before it stayed in. Here is the money, the photos, the business, and every way a trip can go wrong.</p>
     </div>
@@ -995,10 +1082,10 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 </section>
 
 <!-- ============ 12 DECISION LOG ============ -->
-<section class="band" id="log" data-chap="12 · Decision log">
+<section class="band" id="log" data-chap="14 · Decision log">
   <div class="wrap">
     <div class="read">
-      <div class="over rv"><i>12</i> Decision log</div>
+      <div class="over rv"><i>14</i> Decision log</div>
       <h2 class="kh" data-k>Every call, and why I made it.</h2>
       <p class="lead rv">I kept a log from day one, so every cut had a reason. Filter by area and tap a row to see the trade-off.</p>
     </div>
@@ -1009,24 +1096,46 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
 </section>
 
 <!-- ============ 13 TESTING & LEARNINGS ============ -->
-<section class="band bg-white" id="next" data-chap="13 · Testing & learnings">
+<section class="band bg-white" id="next" data-chap="15 · Measuring & next">
   <div class="wrap">
     <div class="read">
-      <div class="over rv"><i>13</i> Measuring it</div>
-      <h2 class="kh" data-k>What success looks like.</h2>
+      <div class="over rv"><i>15</i> Measuring it, and what comes next</div>
+      <h2 class="kh" data-k>How I’d know it works, and how I’d know it’s hurting people.</h2>
+      <p class="lead rv">There’s no real data yet, so this is the plan, not a result. Every metric has a guardrail, because a money product that grows by making refunds painful is a failure.</p>
     </div>
+    <div class="card rv" style="background:var(--pine);color:#fff"><div class="over" style="color:var(--tang)">North Star</div><p style="font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:0">Locked trips: trips that reach “enough are in” before the last date to join.</p></div>
+    <div class="sp"></div>
     <div class="grid g2" style="align-items:start">
       <div class="rv">
-        <div class="card" style="background:var(--pine);color:#fff"><div class="over" style="color:var(--tang)">North Star</div><p style="font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:0">Locked trips: ideas that reach “enough are in” before the last date to join.</p></div>
-        <ul class="nodot" style="margin-top:14px">
-          <li>⏱️ Time from creating a trip to locking it</li>
-          <li>📣 Nudges the organiser sends herself (should go down)</li>
-          <li>💸 Trips settled within 7 days of ending</li>
-          <li>🔁 Groups that start a second trip</li>
-        </ul>
+        <h3>Signals that it’s working</h3>
+        <table class="t">
+          <tr><th>Metric</th><th>Why it matters</th></tr>
+          <tr><td>Link opened → share paid</td><td>Tests the riskiest assumption directly</td></tr>
+          <tr><td>Days from creating a trip to the lock</td><td>Should be shorter than the weeks spent in the chat</td></tr>
+          <tr><td>Reminders the organiser sends herself</td><td>Should go down. That’s the whole promise</td></tr>
+          <tr><td>Groups that start a second trip</td><td>Shows the app earned a place in the group</td></tr>
+        </table>
       </div>
       <div class="rv" style="--d:2">
-        <h3>Usability test plan</h3>
+        <h3>Guardrails: signs it’s hurting people</h3>
+        <table class="t">
+          <tr><th>Guardrail</th><th>Line I wouldn’t cross</th></tr>
+          <tr><td>Refunds that take longer than promised</td><td>Any. Every late refund gets a review</td></tr>
+          <tr><td>Payments that fail or get charged twice</td><td>Tracked per trip, with a screen for each</td></tr>
+          <tr><td>Friends who pay, then ask how to get out</td><td>A sign the refund rule isn’t clear before paying</td></tr>
+          <tr><td>Trips cancelled after the lock</td><td>Shows whether the majority-vote rule is fair</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="spl"></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="rv">
+        <h3>Step 1: a real-money test, before any payment code</h3>
+        <p style="color:var(--muted)">Run five real friend trips with the prototype for the flow and a plain UPI collection link for the money, with refunds done by hand. It’s cheap, it’s honest, and it answers the question everything else rests on: will people pay to say yes?</p>
+        <div class="note"><b>Decision rule:</b> if fewer than half the invited friends pay by the deadline, the full-share model is wrong. The next test would be a smaller deposit with the rest collected after the lock.</div>
+      </div>
+      <div class="rv" style="--d:2">
+        <h3>Step 2: usability test</h3>
         <p style="color:var(--muted)">Five people aged 21–28 who planned or joined a trip in the last year: three organisers and two “maybe” friends, on their own phones.</p>
         <table class="t">
           <tr><th>Task</th><th>Pass bar</th></tr>
@@ -1035,7 +1144,7 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
           <tr><td>Explain what happens if not enough people pay</td><td>Correct, in own words</td></tr>
           <tr><td>End the trip and settle up</td><td>3 taps or fewer</td></tr>
         </table>
-        <p class="cap">Success: 4 of 5 finish each task without help, and a SUS score of 75+. An India survey and five organiser interviews will replace the US statistics first.</p>
+        <p class="cap">Pass: 4 of 5 finish each task without help. The third task matters most: if people can’t explain the refund rule, they won’t pay.</p>
       </div>
     </div>
     <div class="spl"></div>
@@ -1045,6 +1154,8 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
       <div class="card rv" style="--d:2"><h3>One line or it’s not done</h3><p style="margin:0;color:var(--muted)">If I can’t say what the app does in one sentence, the user can’t either. “Pay your share to say yes” fixed every screen after it.</p></div>
       <div class="card rv" style="--d:3"><h3>Design the failure paths</h3><p style="margin:0;color:var(--muted)">Drop-outs, refunds and hand-overs are what make people trust the happy path with real money.</p></div>
     </div>
+    <div class="sp"></div>
+    <div class="card rv" style="background:var(--peach)"><div class="over" style="color:#A8461F">What I’d do differently</div><p style="margin:0;font-size:17px">I designed a whole version 1, and then pivoted, without talking to a single organiser. The pivot came from my own critique, and it was the right call, but five interviews in week one would have got me there sooner and with evidence. Next time I’d test the riskiest assumption first, with a payment link and a WhatsApp group, before drawing a screen.</p></div>
   </div>
 </section>
 
@@ -1060,7 +1171,7 @@ footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
   </div>
 </section>
 </main>
-<footer><div class="wrap">All In is a self-initiated case study by Parth Dake, designed in Figma and built as a working prototype with Claude as a coding partner. Payments in the prototype are simulated. Some photos were generated for illustration.</div></footer>
+<footer><div class="wrap">All In is a self-initiated case study by Parth Dake, designed in Figma and built as a working prototype with Claude as a coding partner. Payments in the prototype are simulated, and no part of it has been tested with users yet. Some photos were generated for illustration.</div></footer>
 
 <script>
 (() => {
