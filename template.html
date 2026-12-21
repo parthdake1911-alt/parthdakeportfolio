@@ -1447,6 +1447,7 @@
   .ch-steps i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: rgba(11,10,9,.06); color: rgba(11,10,9,.55); transition: background .2s, color .2s; }
   .ch-steps button[aria-current] i { background: #0b0a09; color: #fff; }
   .ch-steps b { display: block; font-size: 15px; font-weight: 600; color: #0b0a09; margin-bottom: 1px; }
+  .ch-look { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(11,10,9,.08); max-width: 520px; } .ch-look p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(11,10,9,.75); }
   .ch-again { margin-top: 14px; border: 0; background: none; padding: 6px 14px; font: 500 14px var(--sans, Inter, system-ui, sans-serif); color: rgba(11,10,9,.6); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .ch-again:hover { color: #0b0a09; }
   @media (prefers-reduced-motion: no-preference) {
@@ -2737,7 +2738,8 @@
         + `<div class="ch-proto"><div class="ch-phone"><iframe class="ch-live" src="challenge/d${pad(day)}.html?s=1" title="Day ${day} working prototype: ${esc(d[0])}" style="background-image:url(${SHOTS[day].i[0][0]})"></iframe></div>`
         + `<div class="ch-flow"><p class="ch-tip"><b>Working prototype.</b> Tap the buttons, toggles and options on the phone. Tap anywhere else to see what can be tapped.</p>`
         + `<ol class="ch-steps">${SHOTS[day].i.map((x, k) => `<li><button type="button" data-k="${k + 1}"${k ? '' : ' aria-current="step"'}><i>${k + 1}</i><span><b>${esc(x[1])}</b>${esc(x[2])}</span></button></li>`).join('')}</ol>`
-        + `<button type="button" class="ch-again">Start again</button></div></div>`
+        + `<button type="button" class="ch-again">Start again</button>`
+        + (SHOTS[day].l ? `<div class="ch-look"><h4>Why it looks like this</h4><p>${esc(SHOTS[day].l)}</p></div>` : '') + `</div></div>`
         + `<div class="ch-ap-g" style="margin-top:18px"><div><h4>The decision that matters</h4><p>${esc(SHOTS[day].d)}</p></div><div><h4>How I'd know it works</h4><p>${esc(SHOTS[day].m)}</p></div></div></section>`
         : `<section class="ch-ap"><p class="ch-st-p" style="color:rgba(11,10,9,.45)">Loading the screens…</p></section>`)
       + (c && c.link ? `<a class="ch-go" href="${c.link}" target="_blank" rel="noopener">See the design ↗</a>` : '');
