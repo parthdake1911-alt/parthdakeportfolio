@@ -447,6 +447,24 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .tstrip small{display:block;font:600 12px/1.4 "Hanken Grotesk";color:var(--muted);margin-top:4px}
 .tc .tx{margin:18px 0 6px;font-size:15px}.tc .why{margin:0;font-size:15px;color:var(--muted)}
 @media (max-width:760px){.tcmp{grid-template-columns:minmax(0,1fr)}}
+.mo{margin-top:56px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.mo-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.mo-h p{margin:6px 0 0;max-width:56ch}
+.mo-c{display:grid;gap:10px;justify-items:start}
+.mo-go{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:12px 20px;font-weight:600;min-height:46px}
+.mo-sl{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;cursor:pointer}
+.mo-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.mo-row figure{margin:0}
+.mf{position:relative;height:250px;border-radius:22px;background:var(--t);border:6px solid #1e1a16;overflow:hidden}
+.mt{font:30px/1 Newsreader,serif;padding:20px 16px;color:#1e1a16}
+.ms{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:var(--r) var(--r) 0 0;padding:12px 14px 14px;display:grid;gap:4px;font-size:13px;color:#1e1a16;box-shadow:0 -8px 24px rgba(0,0,0,.12);transform:translateY(105%)}
+.mr{position:absolute;left:14px;right:14px;bottom:16px;background:var(--a);color:#fff;text-align:center;padding:9px;border-radius:var(--r);font-weight:600;font-size:13px}
+.ms i{width:32px;height:4px;border-radius:2px;background:#d6d0c6;justify-self:center;margin-bottom:6px}
+.ms span{color:#6b6259}
+.ms em{font-style:normal;margin-top:8px;background:var(--a);color:#fff;text-align:center;padding:9px;border-radius:var(--r);font-weight:600}
+.mo.on .ms{transform:none;transition:transform calc(var(--d) * var(--k,1)) var(--e)}
+.mo-row figcaption{margin-top:10px;font-size:14px}.mo-row figcaption b{display:block}.mo-row figcaption span{color:var(--muted)}
+@media (max-width:860px){.mt{font-size:23px;padding:16px 12px}.mo-h{grid-template-columns:minmax(0,1fr)}.mo-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -557,11 +575,24 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
           <div class="vo" id="swVoice">“You’re booked. See you soon.”</div>
           <div class="feel">
             <div class="f1"><span class="fl">Corner radius</span><span class="demo">Reserve</span><code id="swRad">4px</code></div>
-            <div class="f2"><span class="fl">Motion</span><div class="track2" id="swTrack"><i></i></div><button class="replay" type="button" id="swGo" aria-label="Replay this house's motion">&#9654; Replay</button><code id="swMo">320 ms · calm ease-out</code></div>
-            <p class="fnote">The dot shows how fast and in what way this house's sheets and screens move. Switch houses to compare.</p>
+            
           </div>
         </div>
         <div class="toks" id="swToks"></div>
+      </div>
+    </div>
+    <div class="mo rv" id="mo">
+      <div class="mo-h">
+        <div><h3>How each house moves</h3>
+        <p class="muted">Tap <b>Reserve</b> and a booking sheet slides up. Every house has the same sheet, but opens it at its own pace: Lehar is quick with a little bounce, Dhundh is slow and calm.</p></div>
+        <div class="mo-c"><button type="button" class="mo-go" id="moGo">&#9654; Tap Reserve in all four</button>
+        <label class="mo-sl"><input type="checkbox" id="moSlow" checked> Slow it down 3&#215; so it&#8217;s easy to see</label></div>
+      </div>
+      <div class="mo-row">
+        <figure style="--a:#2a2420;--t:#efe7db;--r:4px;--d:320ms;--e:cubic-bezier(.2,.7,.2,1)"><div class="mf"><div class="mt" style="font-weight:400">Padaav</div><div class="mr">Reserve</div><div class="ms"><i></i><b>Booking summary</b><span>3 nights &#183; 2 adults</span><em>Pay now</em></div></div><figcaption><b>Padaav</b><span>320 ms &#183; calm</span></figcaption></figure>
+        <figure style="--a:#34483c;--t:#e6ebe6;--r:10px;--d:420ms;--e:cubic-bezier(.25,.8,.25,1)"><div class="mf"><div class="mt" style="font-weight:300">Dhundh</div><div class="mr">Reserve</div><div class="ms"><i></i><b>Booking summary</b><span>3 nights &#183; 2 adults</span><em>Pay now</em></div></div><figcaption><b>Dhundh</b><span>420 ms &#183; slow, soft settle</span></figcaption></figure>
+        <figure style="--a:#2b3567;--t:#ece7da;--r:2px;--d:300ms;--e:cubic-bezier(.7,0,.3,1)"><div class="mf"><div class="mt" style="font-weight:500;font-style:italic">Jharokha</div><div class="mr">Reserve</div><div class="ms"><i></i><b>Booking summary</b><span>3 nights &#183; 2 adults</span><em>Pay now</em></div></div><figcaption><b>Jharokha</b><span>300 ms &#183; opens like a door</span></figcaption></figure>
+        <figure style="--a:#a8452a;--t:#f6e9da;--r:20px;--d:220ms;--e:cubic-bezier(.3,1.6,.5,1)"><div class="mf"><div class="mt" style="font-weight:600">Lehar</div><div class="mr">Reserve</div><div class="ms"><i></i><b>Booking summary</b><span>3 nights &#183; 2 adults</span><em>Pay now</em></div></div><figcaption><b>Lehar</b><span>220 ms &#183; quick, small bounce</span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -871,16 +902,25 @@ const setBrand = k => {
   swImg.style.opacity = 0;
   setTimeout(() => { swImg.src = S(b.img); swImg.height = b.h; swImg.alt = b.name + ' home screen'; swImg.style.transform = ''; swImg.style.opacity = 1; swPhone.dataset.zoom = S(b.img); swPhone.dataset.cap = b.name + ' home'; }, reduce ? 0 : 200);
   const sq = c => `<i style="background:${c}"></i>${c}`;
-  $('#swRad').textContent = b.rad; $('#swMo').textContent = b.dur + ' ms · ' + b.ease;
+  $('#swRad').textContent = b.rad;
   $('#swToks').innerHTML = [['color/action', sq(b.act)], ['color/accent', sq(b.acc)], ['color/surface/tint', sq(b.tnt)], ['radius/component', b.rad], ['motion/duration', b.dur + 'ms'], ['motion/easing', b.ease], ['type/display', b.face], ['brand/is-house', k === 'padaav' ? 'false' : 'true']]
     .map(([a, v]) => `<div><span>${a}</span><code>${v}</code></div>`).join('');
   play();
 };
-const tr = $('#swTrack');
-const play = () => { tr.classList.remove('go'); void tr.offsetWidth; requestAnimationFrame(() => tr.classList.add('go')); };
+const play = () => {};
 $$('#sw [data-b]').forEach(x => x.addEventListener('click', () => setBrand(x.dataset.b)));
-$('#swGo').addEventListener('click', play);
+
 setBrand('padaav');
+/* motion comparison */
+{
+  const mo = $('#mo'), slow = $('#moSlow');
+  const run = () => { mo.style.setProperty('--k', slow.checked ? 3 : 1); mo.classList.remove('on'); void mo.offsetWidth; setTimeout(() => mo.classList.add('on'), 120); };
+  $('#moGo').addEventListener('click', run);
+  slow.addEventListener('change', run);
+  if (reduce) mo.classList.add('on');
+  else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { run(); o.disconnect(); } }), { threshold: .5 }).observe(mo);
+}
+
 
 /* type slider */
 
