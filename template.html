@@ -1401,6 +1401,32 @@
   .ch-shots img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(11,10,9,.08), 0 14px 30px rgba(80,50,30,.12); background: #f3efe9; aspect-ratio: 390 / 844; }
   .ch-shots figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: rgba(11,10,9,.6); }
   .ch-shots figcaption b { display: block; font-size: 14px; font-weight: 600; color: #0b0a09; margin-bottom: 2px; }
+
+  /* ---- micro animations (transform/opacity only; off for reduced motion) ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .ch-grid li { opacity: 0; transform: translateY(10px) scale(.92); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.9,.3,1.25); transition-delay: calc(var(--i, 0) * 8ms); }
+    .ch-sec.in .ch-grid li { opacity: 1; transform: none; }
+    .ch-grid button { transition: transform .25s cubic-bezier(.2,.9,.3,1.3), opacity .3s, border-color .2s, box-shadow .2s, background .2s; }
+    .ch-grid button:active { transform: scale(.9); }
+    .ch-grid button.next { animation: chPulse 2.2s ease-out infinite; }
+    @keyframes chPulse { 0% { outline: 2px solid rgba(255,90,31,.5); outline-offset: 0; } 70%, 100% { outline: 2px solid rgba(255,90,31,0); outline-offset: 7px; } }
+    .ch-grid button.sel:not(.next) { animation: chPick .35s cubic-bezier(.2,.9,.3,1.4); }
+    @keyframes chPick { 0% { transform: scale(.86); } 100% { transform: none; } }
+    .ch-bar i b { transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2,.8,.2,1) .3s; }
+    .ch-sec.in .ch-bar i b { transform: scaleX(1); }
+    .ch-tracks button { transition: background .25s, color .25s, transform .2s cubic-bezier(.2,.9,.3,1.4); }
+    .ch-tracks button:active { transform: scale(.94); }
+    .ch-card > * { animation: chUp .45s cubic-bezier(.2,.8,.2,1) both; }
+    .ch-card > *:nth-child(2) { animation-delay: .04s; } .ch-card > *:nth-child(3) { animation-delay: .08s; } .ch-card > *:nth-child(4) { animation-delay: .12s; }
+    @keyframes chUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .ch-shots figure { animation: chShot .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.12s + var(--k, 0) * .08s); }
+    @keyframes chShot { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+    .ch-shots img { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+    .ch-shots figure:hover img { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(11,10,9,.08), 0 24px 44px rgba(80,50,30,.18); }
+    .ch-ap-h span { animation: chTag .5s cubic-bezier(.2,.9,.3,1.4) .35s both; }
+    @keyframes chTag { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+    .ch-st { transition: background .3s, color .3s; }
+  }
   .ch-sheet { margin-top: 16px; font-size: 14px; color: rgba(11,10,9,.5); }
   @media (max-width: 900px), (orientation: portrait) and (max-width: 1180px) {
     .ch-wrap { grid-template-columns: minmax(0, 1fr); }
@@ -2657,7 +2683,7 @@
     b.setAttribute('aria-label', `Day ${day}: ${d[0]} (${st === 'done' ? 'done' : st === 'next' ? 'next up' : 'to do'})`);
     b.innerHTML = (CH_DONE[day] && CH_DONE[day].img ? `<img src="${CH_DONE[day].img}" alt="" loading="lazy">` : '') + `<span>${day}</span>`;
     b.addEventListener('click', () => show(day));
-    li.appendChild(b); grid.appendChild(li); return b;
+    li.style.setProperty('--i', i); li.appendChild(b); grid.appendChild(li); return b;
   });
   function show(day) {
     cur = day; const d = DAYS[day - 1], c = CH_DONE[day];
@@ -2669,7 +2695,7 @@
       + `<h3>${esc(d[0])}</h3><dl><div><dt>The problem</dt><dd>${esc(d[2])}</dd></div><div><dt>The constraint</dt><dd>${esc(d[3])}</dd></div></dl>`
       + (SHOTS && SHOTS[day] ? `<section class="ch-ap ch-full"><div class="ch-ap-h"><b>Problem statement</b></div><p class="ch-st-p">${esc(SHOTS[day].s)}</p>`
         + `<div class="ch-ap-h" style="margin-top:18px"><b>How I solved it</b><span>Concept</span></div><p class="ch-idea">${esc(SHOTS[day].v)}</p>`
-        + `<div class="ch-shots">${SHOTS[day].i.map((x, k) => `<figure><img src="${x[0]}" alt="Day ${day} screen ${k + 1}: ${esc(x[1])}" loading="lazy" width="600" height="1299"><figcaption><b>${k + 1}. ${esc(x[1])}</b>${esc(x[2])}</figcaption></figure>`).join('')}</div>`
+        + `<div class="ch-shots">${SHOTS[day].i.map((x, k) => `<figure style="--k:${k}"><img src="${x[0]}" alt="Day ${day} screen ${k + 1}: ${esc(x[1])}" loading="lazy" width="600" height="1299"><figcaption><b>${k + 1}. ${esc(x[1])}</b>${esc(x[2])}</figcaption></figure>`).join('')}</div>`
         + `<div class="ch-ap-g" style="margin-top:18px"><div><h4>The decision that matters</h4><p>${esc(SHOTS[day].d)}</p></div><div><h4>How I'd know it works</h4><p>${esc(SHOTS[day].m)}</p></div></div></section>`
         : `<section class="ch-ap"><p class="ch-st-p" style="color:rgba(11,10,9,.45)">Loading the screens…</p></section>`)
       + (c && c.link ? `<a class="ch-go" href="${c.link}" target="_blank" rel="noopener">See the design ↗</a>` : '');
@@ -2683,6 +2709,8 @@
   show(next || 1);
   const load = () => fetch('challenge-data.json').then(r => r.json()).then(j => { SHOTS = j; show(cur); }).catch(() => {});
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px' }); io.observe(grid); } else load();
+  const sec = document.getElementById('challenge');
+  if ('IntersectionObserver' in window) { const io2 = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io2.disconnect(); sec.classList.add('in'); } }, { threshold: .15 }); io2.observe(grid); } else sec.classList.add('in');
 })();
 </script>
 <script>window.__PAGES = {{PAGES}};</script>
