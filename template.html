@@ -1359,7 +1359,6 @@
                     font: 500 12px var(--sans, Inter, system-ui, sans-serif); color: rgba(11,10,9,.4); font-variant-numeric: tabular-nums; transition: transform .2s, opacity .25s, border-color .2s; }
   .ch-grid button:hover, .ch-grid button:focus-visible { transform: translateY(-2px); border-color: rgba(11,10,9,.35); outline: none; }
   .ch-grid button.sel { border-color: #0b0a09; box-shadow: 0 0 0 1px #0b0a09; color: #0b0a09; }
-  .ch-grid button.next { border-color: var(--accent); color: var(--accent); }
   .ch-grid button.done { background: #0b0a09; border-color: #0b0a09; color: #fff; }
   .ch-grid button.done img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ch-grid button.done span { position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
@@ -1417,9 +1416,8 @@
     .ch-grid button { transition: transform .25s cubic-bezier(.2,.9,.3,1.3), opacity .3s, border-color .2s, box-shadow .2s, background .2s; }
     .ch-grid button:hover { transform: translateY(-4px) scale(1.06); }
     .ch-grid button:active { transform: scale(.88); }
-    .ch-grid button.next { animation: chPulse 1.8s ease-out infinite; }
     @keyframes chPulse { 0% { outline: 3px solid rgba(255,90,31,.6); outline-offset: 0; } 75%, 100% { outline: 3px solid rgba(255,90,31,0); outline-offset: 10px; } }
-    .ch-grid button.sel:not(.next) { animation: chPick .45s cubic-bezier(.2,.9,.3,1.5); }
+    .ch-grid button.sel { animation: chPick .45s cubic-bezier(.2,.9,.3,1.5); }
     @keyframes chPick { 0% { transform: scale(.75); } 60% { transform: scale(1.12); } 100% { transform: none; } }
     .ch-tracks button { transition: background .25s, color .25s, transform .2s cubic-bezier(.2,.9,.3,1.4); }
     .ch-tracks button:hover { transform: translateY(-2px); }
@@ -1651,7 +1649,7 @@
         <p class="bk">100 days of UI</p>
         <h2 id="chTitle">One real problem a day</h2>
         <p>Every day I take one real product problem, with a hard constraint, and design an answer to it. Money, health, getting around, trust, AI and the craft details in between. Pick a day to see the brief and how I'd approach it.</p>
-        <div class="ch-bar"><i><b id="chBar"></b></i><span id="chBarTxt">0 of 100 done · Day 1 is next</span></div>
+        <div class="ch-bar"><i><b id="chBar"></b></i><span id="chBarTxt">0 of 100 done</span></div>
       </div>
     </div>
     <div class="ch-tracks" id="chTracks" role="group" aria-label="Filter by track"></div>
@@ -2702,15 +2700,15 @@
   const done = Object.keys(CH_DONE).map(Number), n = done.length;
   const next = DAYS.findIndex((d, i) => !CH_DONE[i + 1]) + 1;
     const barEl = document.getElementById('chBar');
-  document.getElementById('chBarTxt').textContent = `${n} of 100 done · Day ${next} is next`;
+  document.getElementById('chBarTxt').textContent = `${n} of 100 done`;
   const pad = i => String(i).padStart(2, '0');
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const btns = DAYS.map((d, i) => {
     const day = i + 1, li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.dataset.track = d[1];
-    const st = CH_DONE[day] ? 'done' : day === next ? 'next' : 'todo';
+    const st = CH_DONE[day] ? 'done' : 'todo';
     b.className = st;
-    b.setAttribute('aria-label', `Day ${day}: ${d[0]} (${st === 'done' ? 'done' : st === 'next' ? 'next up' : 'to do'})`);
+    b.setAttribute('aria-label', `Day ${day}: ${d[0]} (${st === 'done' ? 'done' : 'concept'})`);
     b.innerHTML = (CH_DONE[day] && CH_DONE[day].img ? `<img src="${CH_DONE[day].img}" alt="" loading="lazy">` : '') + `<span>${day}</span>`;
     b.addEventListener('click', () => show(day));
     li.style.setProperty('--i', i); li.appendChild(b); grid.appendChild(li); return b;
