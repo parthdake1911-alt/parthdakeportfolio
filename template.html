@@ -1398,34 +1398,63 @@
   .ch-st-p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(11,10,9,.75); max-width: 900px; }
   .ch-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 6px; }
   .ch-shots figure { margin: 0; }
-  .ch-shots img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(11,10,9,.08), 0 14px 30px rgba(80,50,30,.12); background: #f3efe9; aspect-ratio: 390 / 844; }
+  .ch-shots .ch-live { display: block; width: 100%; height: auto; border: 0; aspect-ratio: 390 / 844; background-size: cover; background-position: top center; cursor: pointer; overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 1px rgba(11,10,9,.08), 0 14px 30px rgba(80,50,30,.12); background-color: #f3efe9; }
   .ch-shots figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: rgba(11,10,9,.6); }
   .ch-shots figcaption b { display: block; font-size: 14px; font-weight: 600; color: #0b0a09; margin-bottom: 2px; }
 
-  /* ---- micro animations (transform/opacity only; off for reduced motion) ---- */
+  /* ---- micro animations ----
+     Full motion normally. With reduced motion (e.g. Windows "Animation effects" off) only soft fades remain, no movement. */
+  .ch-grid li { opacity: 0; transition: opacity .5s ease; transition-delay: calc(var(--i, 0) * 12ms); }
+  .ch-sec.in .ch-grid li { opacity: 1; }
+  .ch-card > * { animation: chFade .5s ease both; }
+  .ch-shots .ch-live { opacity: 0; transition: opacity .6s ease calc(var(--k, 0) * .12s), transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--k, 0) * .12s), box-shadow .35s; }
+  .ch-shots .ch-live.ld { opacity: 1; }
+  .ch-bar i b { transition: width 1.4s cubic-bezier(.2,.8,.2,1) .3s; }
+  @keyframes chFade { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: no-preference) {
-    .ch-grid li { opacity: 0; transform: translateY(10px) scale(.92); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.9,.3,1.25); transition-delay: calc(var(--i, 0) * 8ms); }
-    .ch-sec.in .ch-grid li { opacity: 1; transform: none; }
+    .ch-grid li { transform: translateY(18px) scale(.85); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.9,.3,1.3); transition-delay: calc(var(--i, 0) * 12ms); }
+    .ch-sec.in .ch-grid li { transform: none; }
     .ch-grid button { transition: transform .25s cubic-bezier(.2,.9,.3,1.3), opacity .3s, border-color .2s, box-shadow .2s, background .2s; }
-    .ch-grid button:active { transform: scale(.9); }
-    .ch-grid button.next { animation: chPulse 2.2s ease-out infinite; }
-    @keyframes chPulse { 0% { outline: 2px solid rgba(255,90,31,.5); outline-offset: 0; } 70%, 100% { outline: 2px solid rgba(255,90,31,0); outline-offset: 7px; } }
-    .ch-grid button.sel:not(.next) { animation: chPick .35s cubic-bezier(.2,.9,.3,1.4); }
-    @keyframes chPick { 0% { transform: scale(.86); } 100% { transform: none; } }
-    .ch-bar i b { transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2,.8,.2,1) .3s; }
-    .ch-sec.in .ch-bar i b { transform: scaleX(1); }
+    .ch-grid button:hover { transform: translateY(-4px) scale(1.06); }
+    .ch-grid button:active { transform: scale(.88); }
+    .ch-grid button.next { animation: chPulse 1.8s ease-out infinite; }
+    @keyframes chPulse { 0% { outline: 3px solid rgba(255,90,31,.6); outline-offset: 0; } 75%, 100% { outline: 3px solid rgba(255,90,31,0); outline-offset: 10px; } }
+    .ch-grid button.sel:not(.next) { animation: chPick .45s cubic-bezier(.2,.9,.3,1.5); }
+    @keyframes chPick { 0% { transform: scale(.75); } 60% { transform: scale(1.12); } 100% { transform: none; } }
     .ch-tracks button { transition: background .25s, color .25s, transform .2s cubic-bezier(.2,.9,.3,1.4); }
-    .ch-tracks button:active { transform: scale(.94); }
-    .ch-card > * { animation: chUp .45s cubic-bezier(.2,.8,.2,1) both; }
-    .ch-card > *:nth-child(2) { animation-delay: .04s; } .ch-card > *:nth-child(3) { animation-delay: .08s; } .ch-card > *:nth-child(4) { animation-delay: .12s; }
-    @keyframes chUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .ch-shots figure { animation: chShot .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.12s + var(--k, 0) * .08s); }
-    @keyframes chShot { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
-    .ch-shots img { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
-    .ch-shots figure:hover img { transform: translateY(-6px); box-shadow: 0 0 0 1px rgba(11,10,9,.08), 0 24px 44px rgba(80,50,30,.18); }
-    .ch-ap-h span { animation: chTag .5s cubic-bezier(.2,.9,.3,1.4) .35s both; }
-    @keyframes chTag { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
-    .ch-st { transition: background .3s, color .3s; }
+    .ch-tracks button:hover { transform: translateY(-2px); }
+    .ch-tracks button:active { transform: scale(.92); }
+    .ch-card > * { animation: chUp .6s cubic-bezier(.2,.8,.2,1) both; }
+    .ch-card > *:nth-child(2) { animation-delay: .06s; } .ch-card > *:nth-child(3) { animation-delay: .12s; } .ch-card > *:nth-child(4) { animation-delay: .18s; }
+    @keyframes chUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    .ch-shots .ch-live { transform: translateY(40px) scale(.94); }
+    .ch-shots .ch-live.ld { transform: none; }
+    .ch-shots figure:hover .ch-live.ld { transform: translateY(-10px) rotate(-1deg); box-shadow: 0 0 0 1px rgba(11,10,9,.08), 0 30px 50px rgba(80,50,30,.22); transition-delay: 0s; }
+    .ch-ap-h span { animation: chTag .6s cubic-bezier(.2,.9,.3,1.6) .4s both; }
+    @keyframes chTag { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: none; } }
+  }
+
+  .ch-proto { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: start; margin-top: 10px; }
+  .ch-phone { padding: 7px; border-radius: 46px; background: #0b0a09; box-shadow: 0 30px 60px rgba(40,25,10,.18); }
+  .ch-proto .ch-live { display: block; width: 100%; border: 0; aspect-ratio: 390 / 844; border-radius: 39px; background: #f3efe9 top center / cover no-repeat; opacity: 0; transition: opacity .6s ease; }
+  .ch-proto .ch-live.ld { opacity: 1; }
+  .ch-tip { margin: 6px 0 16px; font-size: 14.5px; line-height: 1.5; color: rgba(11,10,9,.6); max-width: 460px; } .ch-tip b { color: #0b0a09; font-weight: 600; }
+  .ch-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 520px; }
+  .ch-ap ol.ch-steps li { display: block; } .ch-ap ol.ch-steps li::before { content: none; display: none; }
+  .ch-steps button { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; width: 100%; text-align: left; border: 0; background: transparent; padding: 12px 14px; border-radius: 14px; cursor: pointer; font: inherit; color: rgba(11,10,9,.6); font-size: 14px; line-height: 1.45; transition: background .2s, color .2s; }
+  .ch-steps button:hover { background: rgba(11,10,9,.04); }
+  .ch-steps button[aria-current] { background: #f6f2ec; color: rgba(11,10,9,.75); }
+  .ch-steps i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: rgba(11,10,9,.06); color: rgba(11,10,9,.55); transition: background .2s, color .2s; }
+  .ch-steps button[aria-current] i { background: #0b0a09; color: #fff; }
+  .ch-steps b { display: block; font-size: 15px; font-weight: 600; color: #0b0a09; margin-bottom: 1px; }
+  .ch-again { margin-top: 14px; border: 0; background: none; padding: 6px 14px; font: 500 14px var(--sans, Inter, system-ui, sans-serif); color: rgba(11,10,9,.6); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .ch-again:hover { color: #0b0a09; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ch-proto .ch-live { transform: translateY(30px); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.8,.2,1); } .ch-proto .ch-live.ld { transform: none; }
+    .ch-steps button[aria-current] i { animation: chPick .4s cubic-bezier(.2,.9,.3,1.5); }
+  }
+  @media (max-width: 900px), (orientation: portrait) and (max-width: 1180px) {
+    .ch-proto { grid-template-columns: minmax(0, 1fr); justify-items: center; } .ch-phone { width: min(280px, 80vw); } .ch-flow { width: 100%; }
   }
   .ch-sheet { margin-top: 16px; font-size: 14px; color: rgba(11,10,9,.5); }
   @media (max-width: 900px), (orientation: portrait) and (max-width: 1180px) {
@@ -2671,7 +2700,7 @@
   const card = document.getElementById('chCard'), tracksEl = document.getElementById('chTracks');
   const done = Object.keys(CH_DONE).map(Number), n = done.length;
   const next = DAYS.findIndex((d, i) => !CH_DONE[i + 1]) + 1;
-    document.getElementById('chBar').style.setProperty('--p', n + '%');
+    const barEl = document.getElementById('chBar');
   document.getElementById('chBarTxt').textContent = `${n} of 100 done · Day ${next} is next`;
   const pad = i => String(i).padStart(2, '0');
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2685,20 +2714,34 @@
     b.addEventListener('click', () => show(day));
     li.style.setProperty('--i', i); li.appendChild(b); grid.appendChild(li); return b;
   });
+  function reveal() {
+    const fr = card.querySelector('.ch-proto .ch-live'); if (!fr) return;
+    requestAnimationFrame(() => fr.classList.add('ld'));
+    const go = k => { try { fr.contentWindow.postMessage({ chGo: k }, '*'); } catch (e) {} };
+    card.querySelectorAll('.ch-steps button').forEach(b => b.addEventListener('click', () => go(+b.dataset.k)));
+    card.querySelector('.ch-again').addEventListener('click', () => go(1));
+  }
+  addEventListener('message', e => {
+    const fr = card.querySelector('.ch-proto .ch-live'); if (!fr || e.source !== fr.contentWindow || !e.data || !e.data.chStep) return;
+    card.querySelectorAll('.ch-steps button').forEach(b => +b.dataset.k === e.data.chStep ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  });
   function show(day) {
     cur = day; const d = DAYS[day - 1], c = CH_DONE[day];
     btns.forEach((b, i) => b.classList.toggle('sel', i === day - 1));
-    const st = c ? ['done', 'Done' + (c.date ? ' · ' + new Date(c.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '')] : day === next ? ['next', 'Next up'] : ['', 'Coming up'];
     card.classList.toggle('has-shot', !!(c && c.img));
-    card.innerHTML = `<div class="ch-meta"><span>Day ${pad(day)} · ${esc(d[1])}</span><span class="ch-st ${st[0]}">${st[1]}</span></div>`
+    card.innerHTML = `<div class="ch-meta"><span>Day ${pad(day)} · ${esc(d[1])}</span></div>`
       + (c && c.img ? `<a class="ch-shot" href="${c.link || c.img}" target="_blank" rel="noopener"><img src="${c.img}" alt="Day ${day} design: ${esc(d[0])}"></a>` : '')
       + `<h3>${esc(d[0])}</h3><dl><div><dt>The problem</dt><dd>${esc(d[2])}</dd></div><div><dt>The constraint</dt><dd>${esc(d[3])}</dd></div></dl>`
       + (SHOTS && SHOTS[day] ? `<section class="ch-ap ch-full"><div class="ch-ap-h"><b>Problem statement</b></div><p class="ch-st-p">${esc(SHOTS[day].s)}</p>`
         + `<div class="ch-ap-h" style="margin-top:18px"><b>How I solved it</b><span>Concept</span></div><p class="ch-idea">${esc(SHOTS[day].v)}</p>`
-        + `<div class="ch-shots">${SHOTS[day].i.map((x, k) => `<figure style="--k:${k}"><img src="${x[0]}" alt="Day ${day} screen ${k + 1}: ${esc(x[1])}" loading="lazy" width="600" height="1299"><figcaption><b>${k + 1}. ${esc(x[1])}</b>${esc(x[2])}</figcaption></figure>`).join('')}</div>`
+        + `<div class="ch-proto"><div class="ch-phone"><iframe class="ch-live" src="challenge/d${pad(day)}.html?s=1" title="Day ${day} working prototype: ${esc(d[0])}" style="background-image:url(${SHOTS[day].i[0][0]})"></iframe></div>`
+        + `<div class="ch-flow"><p class="ch-tip"><b>Working prototype.</b> Tap the buttons, toggles and options on the phone. Tap anywhere else to see what can be tapped.</p>`
+        + `<ol class="ch-steps">${SHOTS[day].i.map((x, k) => `<li><button type="button" data-k="${k + 1}"${k ? '' : ' aria-current="step"'}><i>${k + 1}</i><span><b>${esc(x[1])}</b>${esc(x[2])}</span></button></li>`).join('')}</ol>`
+        + `<button type="button" class="ch-again">Start again</button></div></div>`
         + `<div class="ch-ap-g" style="margin-top:18px"><div><h4>The decision that matters</h4><p>${esc(SHOTS[day].d)}</p></div><div><h4>How I'd know it works</h4><p>${esc(SHOTS[day].m)}</p></div></div></section>`
         : `<section class="ch-ap"><p class="ch-st-p" style="color:rgba(11,10,9,.45)">Loading the screens…</p></section>`)
       + (c && c.link ? `<a class="ch-go" href="${c.link}" target="_blank" rel="noopener">See the design ↗</a>` : '');
+    reveal();
   }
   const tracks = ['All', ...new Set(DAYS.map(d => d[1]))];
   tracks.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', t === 'All');
@@ -2710,7 +2753,7 @@
   const load = () => fetch('challenge-data.json').then(r => r.json()).then(j => { SHOTS = j; show(cur); }).catch(() => {});
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px' }); io.observe(grid); } else load();
   const sec = document.getElementById('challenge');
-  if ('IntersectionObserver' in window) { const io2 = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io2.disconnect(); sec.classList.add('in'); } }, { threshold: .15 }); io2.observe(grid); } else sec.classList.add('in');
+  if ('IntersectionObserver' in window) { const io2 = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io2.disconnect(); sec.classList.add('in'); barEl.style.setProperty('--p', n + '%'); } }, { threshold: .15 }); io2.observe(grid); } else { sec.classList.add('in'); barEl.style.setProperty('--p', n + '%'); }
 })();
 </script>
 <script>window.__PAGES = {{PAGES}};</script>
