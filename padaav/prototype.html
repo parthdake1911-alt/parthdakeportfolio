@@ -52,8 +52,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .view{animation:enter var(--dur) var(--ease) both;min-height:100%;display:flex;flex-direction:column}
+.view.still{animation:none}
+.sheet.closing{animation:down var(--dur) var(--ease) both;pointer-events:none}.scrimbg.closing{animation:fadeout var(--dur) both;pointer-events:none}
+@keyframes down{from{transform:none}to{transform:translateY(100%)}}@keyframes fadeout{to{opacity:0}}
+.day{transition:background-color .18s ease,color .18s ease,border-radius .18s ease}
 @keyframes enter{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.view,.sheet,.scrimbg{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.view,.sheet,.scrimbg{animation:none!important}.day{transition:none}}
 /* app chrome */
 .fam{background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;padding:6px 12px}
 .fam b{font:400 15px "Newsreader",serif}.fam i{width:5px;height:5px;border-radius:50%;background:var(--halt)}
@@ -244,17 +248,21 @@ const V = {
     <button class="btn full" data-go="home">View my trip</button><button class="btn sec full" data-go="collective">Explore the other houses</button>
     <div class="label" style="font-size:18px;padding-top:8px">What happens next</div>${['7 days before: a short pre-arrival checklist', `1 day before: your driver’s name, from ${house().host}`, 'On arrival: your digital key, no queue'].map(x => `<div class="row" style="padding:4px 0">${svg('check', 18, 'var(--action)')} ${x}</div>`).join('')}</div>`; }
 };
-const history = [];
+const history = []; let closeTok = 0;
 function render(push = true, prev) {
   document.body.dataset.brand = S.brand;
   if (push && prev && prev !== S.view) history.push(prev);
-  $('#app').innerHTML = `<div class="view" data-v="${S.view}">${V[S.view]()}</div>`;
-  if (push) { const sc = $('#scroll'); sc.scrollTop = 0; window.scrollTo(0, 0); }
+  const app = $('#app'), sc = $('#scroll'), cur = app.firstElementChild;
+  const same = cur && cur.dataset.v === S.view, y1 = sc.scrollTop, y2 = window.scrollY;
+  app.innerHTML = `<div class="view${same ? ' still' : ''}" data-v="${S.view}">${V[S.view]()}</div>`;
+  if (same) { sc.scrollTop = y1; if (window.scrollY !== y2) window.scrollTo(0, y2); }
+  else { sc.scrollTop = 0; if (matchMedia('(max-width:900px)').matches) window.scrollTo(0, 0); }
   renderPanel(); renderSheet();
 }
 function go(view) { const prev = S.view; if (view === 'collective') { S.brand = 'padaav'; } if (view === 'home' && !isHouse()) view = 'collective'; S.view = view; render(true, prev);
   if (view === 'processing') setTimeout(() => { if (S.view === 'processing') { S.view = 'confirm'; render(true); } }, 1600); }
-function setBrand(b) { if (b === S.brand) return; const wasHouse = isHouse(); S.brand = b; if (b !== 'padaav') { S.addons = null; if (!wasHouse || S.view === 'collective') S.view = 'home'; } else S.view = 'collective'; render(false); }
+function setBrand(b) { if (b === S.brand) return; const wasHouse = isHouse(); S.brand = b; if (b !== 'padaav') { S.addons = null; if (!wasHouse || S.view === 'collective') S.view = 'home'; } else S.view = 'collective'; render(false);
+setTimeout(() => ['dhundh','jharokha','lehar'].forEach(h => ['house','landscape','food','experience','room-1','room-2','room-3'].forEach(k => { const i = new Image(); i.src = `proto/${h}-${k}.webp`; })), 600); }
 function renderPanel() {
   const opts = Object.entries(B).map(([k, v]) => `<button class="sw" data-set="${k}" aria-pressed="${S.brand === k}" data-brand="${k}"><b style="font-family:var(--display);font-weight:var(--dw);font-style:var(--ds)">${v.label}</b><small>${v.sub}</small><span class="dots">${v.dots.map(c => `<span style="background:${c}"></span>`).join('')}</span></button>`).join('');
   $('#switch').innerHTML = opts;
@@ -263,7 +271,9 @@ function renderPanel() {
   $('#tokens').innerHTML = [['color/action', `<span class="chip" style="background:${t.action}"></span>${t.action}`], ['color/accent', `<span class="chip" style="background:${t.accent}"></span>${t.accent}`], ['color/surface/tint', `<span class="chip" style="background:${t.tint}"></span>${t.tint}`], ['radius/component', t.radius], ['motion/duration', `${t.dur} · ${t.ease}`], ['type/display', t.face], ['brand/is-house', isHouse() ? 'true · family bar on' : 'false']].map(([k, v]) => `<div class="tok"><span>${k}</span><code>${v}</code></div>`).join('');
 }
 function renderSheet() {
-  const L = $('#layer'); if (!S.sheet) { L.innerHTML = ''; return; }
+  const L = $('#layer');
+  if (!S.sheet) { const sh = L.querySelector('.sheet:not(.closing)'); if (sh) { sh.classList.add('closing'); L.querySelector('.scrimbg').classList.add('closing'); const k = ++closeTok; setTimeout(() => { if (k === closeTok && !S.sheet) L.innerHTML = ''; }, parseFloat(getComputedStyle(sh).animationDuration) * 1000 || 300); } return; }
+  closeTok++;
   let body = '';
   if (S.sheet === 'dates') {
     const first = 1; // Dec 2026 starts on Tuesday (Mon-first grid offset 1)
@@ -275,7 +285,9 @@ function renderSheet() {
     const row = (k, l, h, min) => `<div class="grow"><div><div>${l}</div><div class="small muted">${h}</div></div><div class="ctr"><button data-ctr="${k}" data-d="-1" aria-label="Fewer ${l}" ${S[k] <= min ? 'disabled' : ''}>−</button><b aria-live="polite">${S[k]}</b><button data-ctr="${k}" data-d="1" aria-label="More ${l}" ${S.adults + S.children >= 3 ? 'disabled' : ''}>+</button></div></div>`;
     body = `<div class="between"><h2 class="label" style="font-size:20px;margin:0">Who’s coming?</h2><button class="icon" data-close aria-label="Close">${svg('close')}</button></div>${row('adults', 'Adults', 'Ages 13 or above', 1)}${row('children', 'Children', 'Ages 2–12', 0)}<p class="small muted">Up to 3 guests per room.</p><button class="btn full" data-close>Done</button>`;
   }
-  L.innerHTML = `<div class="scrimbg" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${S.sheet === 'dates' ? 'Choose dates' : 'Choose guests'}"><div class="grab"></div>${body}</div>`;
+  const open = L.querySelector('.sheet:not(.closing)');
+  if (open && open.dataset.s === S.sheet) { open.innerHTML = `<div class="grab"></div>${body}`; return; }
+  L.innerHTML = `<div class="scrimbg" data-close></div><div class="sheet" data-s="${S.sheet}" role="dialog" aria-modal="true" aria-label="${S.sheet === 'dates' ? 'Choose dates' : 'Choose guests'}"><div class="grab"></div>${body}</div>`;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-close]'); if (!t) return;
